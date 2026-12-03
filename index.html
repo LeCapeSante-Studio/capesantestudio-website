@@ -64,7 +64,7 @@ a{color:inherit}
 .note{transition:opacity .6s ease}
 #front.sea .note,#front.sea .seanote{opacity:0;pointer-events:none}
 .bigname .wm{transition:color .8s ease,filter .8s ease}
-#front.sea .bigname .wm{filter:drop-shadow(0 2px 14px rgba(0,0,0,.12))}
+#front.sea .bigname .wm{filter:drop-shadow(0 2px 14px rgba(0,0,0,.12));color:var(--yellow)}
 #front.sea .seabtn{pointer-events:none}
 .seabtn{all:unset;cursor:pointer;pointer-events:auto}
 .seabtn:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
@@ -294,11 +294,11 @@ textarea.inp{height:78px;padding-top:8px;resize:vertical;border:1.5px solid var(
   .social svg{width:18px;height:18px}
   .navc{position:absolute;inset:0;transform:none;display:block;pointer-events:none}
   .navc .navitem{position:absolute;right:20px;pointer-events:auto}
-  .navc .navitem:nth-child(1){top:50%;transform:translateY(-50%)}
-  .navc .navitem:nth-child(2){top:calc(26px + (50% - 26px) / 2);transform:translateY(-50%)}
+  .navc .navitem:nth-child(1){top:52px;transform:none}
+  .navc .navitem:nth-child(2){top:76px;transform:none}
   .navlab{font-size:14px}
   .corner{top:26px;right:20px;font-size:14px}
-  .phand{top:66px;right:14px;width:84px}
+  .phand{top:70px;right:155px;width:52px}
   .bigname{left:20px;right:20px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:auto;display:grid;grid-template-columns:19% 1fr;column-gap:3%;align-items:end}
   .bigname .bshell{width:100%}
   .bigname .wm{position:static;width:100%;transform:none}
