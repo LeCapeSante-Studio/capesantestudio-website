@@ -107,8 +107,8 @@ a{color:inherit}
 .blob.br1{width:44%;right:-36%;top:4%;--r:-62deg;--o:88% 10%;--t:.3s}
 .blob.br2{width:28%;right:-30%;top:-18%;--r:-74deg;--o:88% 14%;--t:.85s}
 @keyframes grow{0%{transform:scale(0)}32%{transform:scale(1)}62%{transform:scale(1)}92%,100%{transform:scale(0)}}
-/* mano che indica PORTFOLIO dal basso: si disegna e si cancella a ritroso */
-.phand{position:absolute;z-index:5;top:104px;right:40px;width:118px;height:auto;overflow:visible;transform:rotate(-90deg);transform-origin:50% 50%;pointer-events:none;color:var(--ink)}
+/* mano che indica COSA FACCIAMO: si disegna e si cancella a ritroso */
+.phand{position:absolute;z-index:5;top:68px;left:calc(50% + 24px);right:auto;width:118px;height:auto;overflow:visible;transform:rotate(-90deg);transform-origin:50% 50%;pointer-events:none;color:var(--ink)}
 .phand path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:handdraw 5.2s ease-in-out infinite;animation-delay:calc(var(--k) * .1s)}
 @keyframes handdraw{0%{stroke-dashoffset:1}28%{stroke-dashoffset:0}66%{stroke-dashoffset:0}84%,100%{stroke-dashoffset:1}}
 .bigname .wm{width:100%;height:auto;display:block;margin-bottom:.4%}
@@ -124,6 +124,18 @@ a{color:inherit}
 .r-lead{margin:0 auto;max-width:28ch;text-align:center;font-family:var(--favorit);font-weight:400;font-size:19px;line-height:1.5}
 .r-eyes{display:flex;justify-content:center;margin:26px 0 8px}
 .r-what{text-align:center;font-family:var(--favorit);font-size:17px;letter-spacing:.03em;margin:0 0 6px}
+/* horizontal service cards */
+.svc-wrap{margin:28px -37px 0}
+#tongue .scroll{overflow-x:hidden}
+.svc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:14px;padding:0 37px}
+.svc-track::-webkit-scrollbar{display:none}
+.svc-card{flex:0 0 calc(50vw/2 - 50px);min-width:200px;scroll-snap-align:start;border:1.5px solid rgba(28,27,25,.5);padding:22px 18px 24px;font-family:var(--favorit);box-sizing:border-box}
+.svc-card h3{margin:0 0 12px;font-size:16px;font-weight:400;letter-spacing:.04em;text-transform:uppercase;line-height:1.2;font-family:var(--hand);color:var(--ink)}
+.svc-card p{margin:0;font-size:14.5px;line-height:1.55;font-weight:400}
+.svc-dots{display:none;justify-content:center;gap:8px;margin:14px 0 0;padding:0 37px}
+.svc-dot{width:7px;height:7px;border-radius:50%;background:rgba(28,27,25,.2);transition:background .2s;border:0;padding:0;cursor:default;pointer-events:none;flex:none}
+.svc-dot.on{background:var(--ink)}
+#front.cf-open .note,#front.cf-open .seanote{opacity:0!important;pointer-events:none;transition:opacity .6s ease}
 .svc{border-bottom:1px solid rgba(28,27,25,.5);padding:22px 4px 24px;font-family:var(--favorit)}
 .svc h3{margin:0 0 14px;font-size:20px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
 .svc h3 span{font-size:23px;font-weight:400}
@@ -300,6 +312,9 @@ textarea.inp{height:78px;padding-top:8px;resize:vertical;border:1.5px solid var(
 .mtitle{display:none}
 @media (min-width:821px){.mobback{display:none}}
 @media (max-width:820px){
+  .svc-card{flex:0 0 85%}
+  .svc-dots{display:flex}
+  .phand{display:none}
   #tongue,#contacts{z-index:20;top:0;bottom:0;left:0;right:auto;width:88%;height:100%!important;max-height:none;opacity:1;visibility:visible;border:0;border-right:1.5px solid var(--ink);transform:translateX(-102%);transition:transform .5s cubic-bezier(.4,.2,.2,1)}
   #tongue.open,#contacts.open{transform:none}
   #contacts .scroll{max-height:none;height:100%}
@@ -390,11 +405,9 @@ textarea.inp{height:78px;padding-top:8px;resize:vertical;border:1.5px solid var(
         <div class="scroll"><div class="inner">
           <img class="r-shell" src="assets/conchiglia.png" alt="">
           <h2 class="r-h">Creative direction<br>brand identity<br>&amp; siti web</h2>
-          <p class="r-lead">Progettiamo su misura per chi non vuole adattarsi a modelli predefiniti, traducendo le idee in spazi online e offline riconoscibili.</p>
-          <div class="r-eyes" aria-hidden="true"><svg width="44" height="18" viewBox="0 0 44 18"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 9c4-6 14-6 18 0-4 6-14 6-18 0z"/><path d="M24 9c4-6 14-6 18 0-4 6-14 6-18 0z"/></g><circle cx="11" cy="9" r="3.4"/><circle cx="33" cy="9" r="3.4"/></svg></div>
-          <p class="r-what">COSA FACCIAMO:</p>
-          <div data-services></div>
-        </div></div>
+        </div>
+        <div data-services></div>
+        </div>
       </div>
     </section>
 
@@ -438,11 +451,12 @@ textarea.inp{height:78px;padding-top:8px;resize:vertical;border:1.5px solid var(
     ]}
   };
   var SERV=[
-    {t:'BRAND',p:'Costruiamo identità solide e riconoscibili, partendo dall’essenza del tuo progetto. Analizziamo visione, valori e posizionamento per tradurli in un sistema coerente di linguaggi visivi e verbali: dal logo fino alle etichette dei tuoi prodotti.',l:['Direzione creativa','Brand identity & Graphic design','Tone of voice e testi autentici']},
-    {t:'WEB',p:'Costruiamo siti su misura, progettando l’esperienza da zero o lavorando su piattaforme esistenti a seconda di cosa serve davvero al progetto. Se il tuo sito esiste ma non ti rappresenta più, gli restituiamo carattere.',l:['Creazione siti web su misura','Restyling e transizione su piattaforme editoriali','Menù, cataloghi e interfacce digitali']},
-    {t:'CONTENT',p:'Progettiamo e produciamo contenuti che nascono da una lettura precisa del brand. Curiamo la parte visiva a tutto tondo: dalla direzione artistica allo shooting, con un approccio documentario che cattura l’identità del progetto e la rende riproducibile.',l:['Direzione artistica e shooting fotografici','Produzione video: riprese, regia e montaggio','Grafiche coordinate']},
-    {t:'SUPPORT',p:'Restiamo al tuo fianco anche dopo il lancio. Monitoriamo, miglioriamo e interveniamo quando serve.',l:['Aggiornamenti e manutenzione evolutiva','Assistenza tecnica sul codice e sui site-builder','Upgrade di contenuti e funzionalità']},
-    {t:'STRATEGIA',p:'Prima della forma viene il ragionamento. Mettiamo a fuoco come un progetto si racconta e costruiamo i documenti con cui si presenta a clienti, partner e istituzioni.',l:['Posizionamento e analisi di contesto','Dossier, white paper e case study','Presenza digitale e piani editoriali']}
+    {t:’BRAND’,p:’Partiamo dal nome, se non ce l’hai ancora. Poi costruiamo il logo, i colori, le parole, le etichette. Non esiste un pacchetto standard: ogni identità nasce da dove sei tu e da dove vuoi arrivare.’},
+    {t:’WEB’,p:’Costruiamo il sito che ti serve, da zero o riprendendo quello che hai già. Progettiamo l’esperienza prima ancora del codice. Se il tuo sito esiste ma ha smesso di dirti qualcosa, si può sistemare.’},
+    {t:’FOTOGRAFIA & VIDEO’,p:’Andiamo sul posto. Il nostro approccio viene dalla fotografia documentaria: niente set costruiti, niente situazioni finte. Fotografiamo, dirigiamo, montiamo. Per chi vuole immagini che raccontino qualcosa di vero.’},
+    {t:’ILLUSTRAZIONE & EDITORIALE’,p:’Disegniamo a mano: lettering, illustrazioni, grafiche. Le usiamo su packaging, cataloghi, materiali stampa. Se hai bisogno di un catalogo che non sembri uscito da un template, è qui che puoi bussare.’},
+    {t:’PRESENZA DIGITALE’,p:’Come esisti online al di là del sito. Piano editoriale, contenuti per Instagram e LinkedIn, identità visiva dei canali. Lavoriamo con te per costruire qualcosa che abbia senso, non per riempire una griglia di post.’},
+    {t:’SUPPORTO’,p:’Dopo il lancio non sparisce nessuno. Aggiorniamo, miglioriamo, interveniamo quando qualcosa non funziona. Per chi vuole continuare a evolversi senza dover aprire il pannello di controllo da solo.’}
   ];
   var SETTORI=['Food & Beverage','Wellness & Lifestyle','Art, Culture & Events','Fashion & Beauty','Corporate & Professional','Altro / Progetto Speciale'];
   var SERVIZI=['Logo e identità visiva','Sito web nuovo','Restyling del mio sito','Funzionalità e integrazioni','Menù digitale / catalogo','Etichette e packaging','Foto, video e contenuti','Grafiche e materiali stampa','Strategia e comunicazione','Manutenzione sito'];
@@ -491,10 +505,10 @@ textarea.inp{height:78px;padding-top:8px;resize:vertical;border:1.5px solid var(
   document.querySelectorAll('[data-unflip]').forEach(function(b){b.addEventListener('click',function(){ if(document.getElementById('back').classList.contains('case')) showPortfolio(); else flip(false);});});
 
   /* ---------- COSA FACCIAMO ---------- */
-  document.querySelector('[data-services]').innerHTML=SERV.map(function(s){return '<section class="svc"><h3><span aria-hidden="true">☞</span><em class="hl" style="font-style:normal">'+s.t+'</em></h3><p>'+esc(s.p)+'</p><ul>'+s.l.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></section>';}).join('');
+  (function(){var svcEl=document.querySelector('[data-services]');if(!svcEl)return;var N=SERV.length;var all=SERV.concat(SERV).concat(SERV);svcEl.innerHTML='<div class="svc-wrap"><div class="svc-track" id="svcTrack">'+all.map(function(s){return '<div class="svc-card"><h3>'+esc(s.t)+'</h3><p>'+esc(s.p)+'</p></div>';}).join('')+'</div></div><div class="svc-dots" id="svcDots">'+SERV.map(function(_,i){return '<span class="svc-dot'+(i===0?' on':'')+'"></span>';}).join('')+'</div>';var trk=document.getElementById('svcTrack'),dots=document.querySelectorAll('.svc-dot');if(!trk)return;requestAnimationFrame(function(){requestAnimationFrame(function(){var c=trk.firstElementChild;if(!c)return;var cw=c.offsetWidth+14;trk._cw=cw;trk.scrollLeft=cw*N;window.addEventListener('resize',function(){var c2=trk.firstElementChild;if(c2)trk._cw=c2.offsetWidth+14;});});});if(dots.length){var jt;trk.addEventListener('scroll',function(){var cw=trk._cw||0;if(!cw)return;var pos=trk.scrollLeft;var setW=cw*N;var idx=Math.round(((pos%setW)+setW)%setW/cw)%N;dots.forEach(function(d,i){d.classList.toggle('on',i===idx);});clearTimeout(jt);jt=setTimeout(function(){var p=trk.scrollLeft;if(p<setW){trk.style.scrollSnapType='none';trk.scrollLeft=p+setW;requestAnimationFrame(function(){trk.style.scrollSnapType='';});}else if(p>=2*setW){trk.style.scrollSnapType='none';trk.scrollLeft=p-setW;requestAnimationFrame(function(){trk.style.scrollSnapType='';});}},150);},{passive:true});}})();
   var tongue=document.getElementById('tongue'),bCosa=document.getElementById('b-cosa');
   var contacts=document.getElementById('contacts'),bCont=document.getElementById('b-cont');
-  function setTongue(o){if(o&&!tongue.classList.contains('open'))track('apertura_cosa_facciamo');tongue.classList.toggle('open',o);bCosa.setAttribute('aria-expanded',o);if(o){tongue.querySelector('.scroll').scrollTop=0;setContacts(false);}}
+  function setTongue(o){if(o&&!tongue.classList.contains('open'))track('apertura_cosa_facciamo');tongue.classList.toggle('open',o);bCosa.setAttribute('aria-expanded',o);document.getElementById('front').classList.toggle('cf-open',o);if(o){tongue.querySelector('.scroll').scrollTop=0;setContacts(false);}}
   function setContacts(o){if(o&&!contacts.classList.contains('open'))track('apertura_contatti');contacts.classList.toggle('open',o);bCont.setAttribute('aria-expanded',o);if(o)setTongue(false);}
   function closeAll(){setTongue(false);setContacts(false);}
   document.querySelectorAll('[data-home]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();closeAll();if(stage.classList.contains('flipped'))flip(false);});});
