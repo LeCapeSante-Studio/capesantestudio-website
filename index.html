@@ -298,7 +298,8 @@ textarea.inp{height:78px;padding-top:8px;resize:vertical;border:1.5px solid var(
   .navc .navitem:nth-child(2){top:76px;transform:none}
   .navlab{font-size:14px}
   .corner{top:26px;right:20px;font-size:14px}
-  .phand{top:70px;right:155px;width:52px}
+  .phand{top:70px;right:155px;width:52px;transform:rotate(0deg)}
+  #front.cf-open .phand{transform:rotate(90deg)}
   .bigname{left:20px;right:20px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:auto;display:grid;grid-template-columns:19% 1fr;column-gap:3%;align-items:end}
   .bigname .bshell{width:100%}
   .bigname .wm{position:static;width:100%;transform:none}
@@ -323,11 +324,10 @@ textarea.inp{height:78px;padding-top:8px;resize:vertical;border:1.5px solid var(
 .mtitle{display:none}
 @media (min-width:821px){.mobback{display:none}}
 @media (max-width:820px){
-  .svc-card{flex:0 0 85%}
+  .svc-card{flex:0 0 85%;scroll-snap-align:center}
   .svc-dots{display:flex}
   #svc-front .svc-card{flex:0 0 88%;border-radius:14px;padding:28px 24px 32px}
   #svc-front{top:55%;transform:translateY(-50%)}
-  .phand{display:none}
   #tongue,#contacts{z-index:20;top:0;bottom:0;left:0;right:auto;width:88%;height:100%!important;max-height:none;opacity:1;visibility:visible;border:0;border-right:1.5px solid var(--ink);transform:translateX(-102%);transition:transform .5s cubic-bezier(.4,.2,.2,1)}
   #tongue.open,#contacts.open{transform:none}
   #contacts .scroll{max-height:none;height:100%}
